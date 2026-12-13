@@ -1,0 +1,9 @@
+a=2
+b=4
+#c=5
+temp=b
+a=temp
+b=a
+temp=b
+print("after swapping a=",a)
+print("after swapping b=",b)
