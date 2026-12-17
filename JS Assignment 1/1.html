@@ -1,0 +1,47 @@
+ 
+<!--//1. A bank wants to automate its loan approval process. The system should take salary,
+//credit score, and number of existing loans as input. If the salary is greater than or equal to 30000,
+//then it should check the credit score. If the credit score is greater than or equal to 750,
+// the loan should be approved. Otherwise, it should check the number of existing loans.
+//If the existing loans are less than 2, the loan should be conditionally approved; otherwise, it should be rejected.
+//If the salary is less than 30000, the loan should be rejected. Display the final loan status.
+
+//Input:
+//Salary = 40000
+//Credit Score = 720
+//Existing Loans = 1
+
+//Output:
+//Loan Status = Conditional Approval
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <script>
+        let sal=Number(prompt("enter salary:"))
+        let score=Number(prompt("enter credit score:"))
+        let loans=Number(prompt("enter exixting loans:"))
+        if (sal>=30000){
+            if (score>=750){
+             console.log("Loan approved")}
+            else if (loans<2){
+             console.log("conditionally approved")}
+            else{
+                console.log("rejected")
+            }
+        
+        }
+        else{
+          console.log("rejected")}
+    </script>
+    
+</body>
+</html>
