@@ -1,0 +1,66 @@
+<!--1.Digit Product Analyzer System
+
+A data analytics company studies patterns in numeric transaction IDs to detect hidden behaviors.
+For every entered number, the system analyzes relationships between its digits.
+Write a program to:
+Find the product of every pair of adjacent digits
+Display all the products
+Find the sum of all these products
+Find the smallest product value
+If the sum of products is divisible by the total number of digits, print Stable Number
+Otherwise print Unstable Number
+Use loops wherever required.
+
+Input:
+57294
+Output:
+Products: 35 14 18 36
+Sum = 103
+Smallest = 14
+Unstable Number-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let number=prompt("enter numbers").split("").map(Number)
+        let product=[]
+        let mul=0
+        let sum=0
+        for (let i = 0; i < number.length - 1; i++) {
+            mul = number[i] * number[i + 1]
+            product.push(mul)
+            sum=sum+mul
+        }
+        console.log("Products =", product.join(" "))
+        console.log("sum =",sum)
+        smallest=product[0]
+        for (let i=0;i<product.length;i++){
+            if (product[i]<smallest){
+                smallest=product[i]
+            }
+        }
+        console.log("smallest =",smallest)
+    count=0
+    for (let i=0;i<length.number;i++){
+        if (sum/number[i]){
+        count+=1
+    }}
+    if ((String(number).length )==count){
+        console.log("Stable Number")
+    }
+    else{
+        console.log("Unstable Number")
+    }
+
+
+
+    </script>
+</body>
+
+</html>
