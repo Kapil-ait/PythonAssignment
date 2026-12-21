@@ -1,0 +1,125 @@
+/* ===== Apna Furniture - style.css (shared by all pages) ===== */
+
+/* 1. Colours: change them here and the whole site updates */
+:root {
+  --red: #c8202f;
+  --cream: #f1e8de;
+  --brown: #4a1d0a;
+  --text: #2b2b2b;
+  --white: #ffffff;
+}
+
+/* 2. Basic reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Poppins', Arial, sans-serif; color: var(--text); line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+/* 3. Top red strip (text scrolls right to left) */
+.topbar { background: var(--red); color: var(--white); height: 36px; line-height: 36px; font-size: 17px; font-weight: 500; overflow: hidden; }
+.marquee { white-space: nowrap; }
+.marquee span { display: inline-block; padding-left: 100%; animation: scroll-left 15s linear infinite; } /* change 15s for speed */
+.marquee:hover span { animation-play-state: paused; }
+@keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+/* 4. Navigation bar */
+.navbar {
+  background: var(--cream); height: 102px;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 60px; gap: 12px;
+}
+.logo { display: flex; align-items: center; gap: 6px; color: #1c1c1c; }
+.logo-icon { width: 64px; height: 40px; fill: var(--red); }
+.logo-text { font-size: 34px; font-weight: 700; letter-spacing: -1px; line-height: 1; position: relative; }
+.logo-text sup { font-size: 9px; font-weight: 400; position: absolute; top: 2px; }
+.logo-text small { display: block; font-size: 16px; font-weight: 400; letter-spacing: 0; text-align: right; margin-top: 6px; padding-right: 6px; }
+.navbar ul { list-style: none; display: flex; gap: 30px; align-items: center; }
+.navbar a { font-size: 19px; font-weight: 500; color: #1c1c1c; padding: 6px 0; }
+.navbar a:hover, .navbar a.active { color: var(--red); border-bottom: 3px solid var(--red); }
+
+/* 5. Hero banner (home page) */
+.hero {
+  /* Put your photo at images/hero.jpg. */
+  background-color: #8a6a4a;
+  background-image: url("images/hero.jpg");
+  background-size: cover; background-position: center;
+  color: var(--white); text-align: center;
+  min-height: 700px; padding: 60px 24px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-shadow: 0 2px 8px rgba(0,0,0,.55);
+}
+.hero h1 { font-size: 72px; font-weight: 600; max-width: 1000px; line-height: 1.25; margin-bottom: 40px; }
+.hero p { max-width: 960px; font-size: 20px; font-weight: 500; margin-bottom: 30px; }
+.hero .btn { text-shadow: none; padding: 14px 38px; font-size: 18px; font-weight: 600; }
+
+/* Small banner used at the top of inner pages */
+.page-title { background: var(--brown); color: var(--white); text-align: center; padding: 48px 24px; }
+.page-title h1 { font-size: 36px; }
+
+/* 6. Buttons */
+.btn {
+  display: inline-block; background: var(--red); color: var(--white);
+  padding: 12px 28px; border-radius: 6px; font-weight: bold; border: none; cursor: pointer; font-size: 16px;
+}
+.btn:hover { background: var(--brown); }
+
+/* 7. Content sections and card grid */
+.section { padding: 56px 40px; max-width: 1100px; margin: 0 auto; }
+.section h2 { font-size: 30px; margin-bottom: 12px; color: var(--brown); }
+.section p { margin-bottom: 14px; max-width: 70ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 24px; }
+.card { background: var(--cream); padding: 24px; border-radius: 8px; border-top: 4px solid var(--red); }
+.card h3 { margin-bottom: 8px; color: var(--brown); }
+.card .pic {
+  display: block;
+  width: 100%;
+  height: 280px;            /* pehle 150px tha */
+  object-fit: cover;
+  object-position: center;
+  background: #c9b79f;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}.cream-bg { background: var(--cream); max-width: none; }
+
+/* 8. Contact form */
+form { display: grid; gap: 14px; max-width: 520px; }
+input, textarea, select { padding: 12px; border: 1px solid #bbb; border-radius: 6px; font-size: 16px; font-family: inherit; }
+
+/* 9. Footer */
+.footer { background: var(--brown); color: var(--white); padding: 40px; }
+.footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+.footer h4 { margin-bottom: 8px; }
+.footer .copy { text-align: center; margin-top: 28px; font-size: 14px; opacity: .8; }
+
+/* 10. Mobile screens */
+@media (max-width: 700px) {
+  .navbar { padding: 16px 20px; }
+  .hero h1 { font-size: 32px; }
+  .section { padding: 40px 20px; }
+}
+
+/* 11. Floating buttons and cookie bar */
+.float-btn { position: fixed; right: 28px; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 50; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+.whatsapp { background: #25d366; bottom: 130px; }
+.to-top { background: var(--red); bottom: 24px; width: 50px; height: 50px; right: 33px; }
+.cookie {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+  background: #4a1d0a; color: var(--white);
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 16px 24px; font-size: 17px; font-weight: 500;
+}
+.cookie a { color: #e5384f; }
+.cookie button { padding: 10px 20px; border: none; border-radius: 8px; font-size: 17px; font-weight: 500; cursor: pointer; font-family: inherit; }
+.cookie-accept { background: var(--white); color: #1c1c1c; }
+.cookie-reject { background: #e5384f; color: var(--white); margin-left: 6px; }
+
+@media (max-width: 900px) {
+  .navbar { height: auto; padding: 14px 20px; flex-wrap: wrap; }
+  .navbar ul { gap: 16px; flex-wrap: wrap; }
+  .logo-text { font-size: 26px; }
+  .hero h1 { font-size: 36px; }
+  .hero { min-height: 520px; }
+}
+
+/* Buttons are display-only (no click action) */
+.btn, .float-btn, .cookie button { cursor: default; }
